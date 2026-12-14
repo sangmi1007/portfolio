@@ -1,0 +1,1450 @@
+/* =========================
+   01. 기본 설정
+========================= */
+
+:root {
+    --red: #ff2815;
+    --blue: #92cee7;
+    --black: #000000;
+    --white: #ffffff;
+    --ivory: #edeae5;
+    --gray: #f5f5f5;
+
+    --eng: "Antonio", sans-serif;
+    --kor: "Pretendard", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--ivory);
+    color: #222;
+    font-family: var(--eng), "Pretendard", sans-serif;
+    overflow-x: clip;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.section-title {
+    font-family: var(--eng);
+    font-size: clamp(64px, 7vw, 120px);
+    font-weight: 500;
+    color: var(--red);
+    text-align: center;
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
+
+
+/* =========================
+   02. HEADER
+========================= */
+
+#header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 85px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 5%;
+
+    color: white;
+    mix-blend-mode: difference;
+
+    z-index: 100;
+    transition: transform 0.5s ease,
+                opacity 0.5s ease;
+}
+
+#header.hide {
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.logo {
+    padding: 7px 24px;
+    border: 1px solid white;
+    border-radius: 50px;
+    font-size: 17px;
+}
+
+#header nav {
+    display: flex;
+    gap: 60px;
+    font-size: 18px;
+}
+
+#header nav a {
+    transition: opacity 0.3s;
+}
+
+#header nav a:hover {
+    opacity: 0.5;
+}
+
+
+/* =========================
+   03. INTRO
+========================= */
+
+#intro {
+    width: 100%;
+    min-height: 100svh;
+
+    background: black;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.intro-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.intro-envelope {
+    position: relative;
+    width: min(65vw, 1100px);
+    aspect-ratio: 1.74;
+}
+
+.intro-envelope img,
+.ending-envelope img {
+    height: 100%;
+    object-fit: contain;
+}
+
+.intro-title {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    color: var(--red);
+    text-align: center;
+}
+
+.intro-title h1 {
+    font-family: var(--eng);
+    font-size: clamp(50px, 7vw, 130px);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.intro-title p {
+    font-size: clamp(32px, 5vw, 85px);
+    line-height: 1.2;
+}
+
+.intro-name {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: var(--red);
+    font-size: 16px;
+}
+
+.scroll-text {
+    position: relative;
+    margin-top: 24px;
+    color: #aaa;
+    font-size: 16px;
+
+    animation: scrollMove 2s ease-in-out infinite;
+}
+
+@keyframes scrollMove {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(8px);
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   04. PROFILE
+========================= */
+
+#profile {
+    background: var(--gray);
+    min-height: 85svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.profile-inner {
+    width: 100%;
+    max-width: 1800px;
+
+    display: grid;
+    grid-template-columns: 30% 70%;
+}
+
+.profile-left {
+    padding: 60px 15%;
+    border-right: 1px solid #aaa;
+}
+
+.profile-left h2 {
+    font-family: var(--eng);
+    font-weight: 500;
+    font-size: clamp(48px, 4vw, 80px);
+    color: var(--red);
+    margin-bottom: 15px;
+}
+
+.profile-left img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: #aadaef;
+}
+
+.profile-left p {
+    font-family: var(--kor);
+    font-size: clamp(16px, 1.5vw, 26px);
+    line-height: 1.45;
+    margin-top: 20px;
+    word-break: keep-all;
+}
+
+.profile-left strong {
+    color: var(--red);
+}
+
+.profile-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.profile-buttons a {
+    font-family: var(--kor);
+    border: 1px solid #888;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.profile-buttons a:hover {
+    background: var(--black);
+    color: white;
+}
+
+.profile-right {
+    display: grid;
+    grid-template-columns: 35% 65%;
+}
+
+.info-box {
+    display: flex;
+    gap: 25px;
+
+    padding: 40px 25px;
+
+    border-bottom: 1px solid #aaa;
+    border-right: 1px solid #aaa;
+}
+
+.info-box:nth-child(even) {
+    border-right: none;
+}
+
+.info-box:nth-last-child(-n+2) {
+    border-bottom: none;
+}
+
+.info-box h3 {
+    color: #69b6d7;
+    font-family: var(--eng);
+    font-size: 23px;
+    font-weight: 500;
+    min-width: 70px;
+}
+
+.info-box > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.info-box p {
+    font-size: clamp(14px, 1.1vw, 19px);
+    font-weight: 500;
+    line-height: 1.9;
+}
+
+
+/* =========================
+   05. SKILLS
+========================= */
+
+#skill-list {
+    flex: 1;
+}
+
+.skill-item {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-items: center;
+
+    margin-bottom: 16px;
+}
+
+.skill-name {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.skill-bar {
+    display: flex;
+    gap: 7px;
+}
+
+.skill-block {
+    display: block;
+    flex: 1;
+    height: 5px;
+    background: #dadada;
+    position: relative;
+}
+
+.skill-fill {
+    position: absolute;
+    inset: 0;
+    background: #555;
+    transform-origin: bottom;
+}
+
+
+/* =========================
+   06. 도트 패턴
+========================= */
+
+.dot-pattern {
+    width: 100%;
+    height: 75px;
+
+    background-color: var(--ivory);
+
+    background-image:
+        radial-gradient(
+            circle,
+            #c0d6d9 16px,
+            transparent 17px
+        ),
+        radial-gradient(
+            circle,
+            #c0d6d9 16px,
+            transparent 17px
+        );
+
+    background-position: 0 0, 36px 36px;
+    background-size: 72px 72px;
+}
+
+
+/* =========================
+   07. PROJECTS
+========================= */
+
+#projects {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+
+    background: var(--ivory);
+
+    padding: 100px 0;
+}
+
+.project-heading {
+    position: relative;
+    width: min(80%, 1400px);
+    margin: 0 auto 40px;
+}
+
+.view-buttons {
+    display: flex;
+    gap: 12px;
+
+    position: absolute;
+    right: 0;
+    bottom: 8px;
+}
+
+.view-btn {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+}
+
+.view-btn span {
+    background: #cecece;
+    transition: background 0.3s;
+}
+
+.grid-icon {
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.view-btn.active span,
+.view-btn:hover span {
+    background: var(--blue);
+}
+
+
+/* 가로 스크롤 */
+
+.project-slider {
+    width: 100%;
+    overflow: hidden;
+    padding: 55px 0;
+}
+
+.project-track {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+
+    width: max-content;
+    padding: 0 12vw;
+
+    will-change: transform;
+}
+
+
+/* 프로젝트 카드 */
+
+.project-card {
+    background: #f5f5f5;
+    border: 1px solid #999;
+    border-radius: 8px;
+    padding: 14px;
+
+    overflow: hidden;
+}
+
+.project-track .project-card {
+    width: clamp(290px, 25vw, 440px);
+    flex-shrink: 0;
+    transform-origin: center;
+}
+
+.project-image {
+    overflow: hidden;
+    border-radius: 5px;
+    background: #ddd;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.project-track .project-image {
+    aspect-ratio: 1 / 1.08;
+}
+
+.project-track .project-image img {
+    filter: grayscale(100%);
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.05);
+}
+
+.project-info {
+    padding: 16px 5px 4px;
+}
+
+.project-info h3 {
+    font-size: clamp(22px, 1.8vw, 32px);
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.project-info p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.project-links {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.project-links a {
+    border: 1px solid #777;
+    border-radius: 50px;
+    padding: 5px 18px;
+
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.project-links a:hover {
+    background: #222;
+    color: white;
+}
+
+
+/* =========================
+   08. 프로젝트 펼침형
+========================= */
+
+.project-expanded {
+    width: min(68%, 1200px);
+    margin: 0 auto;
+}
+
+.project-group {
+    margin-bottom: 160px;
+}
+
+.project-group:last-child {
+    margin-bottom: 30px;
+}
+
+.project-group .section-title {
+    margin-bottom: 55px;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+.main-grid .project-image {
+    aspect-ratio: 16 / 9;
+}
+
+.sub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.sub-grid .project-image {
+    aspect-ratio: 4 / 5;
+}
+
+.project-expanded .project-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.project-expanded .project-links {
+    margin-top: 0;
+    flex-shrink: 0;
+}
+
+.sub-grid .project-links {
+    flex-direction: column;
+    text-align: center;
+}
+
+/* 펼침형에서 중복 타이틀 제거 */
+
+#projects.expanded .project-heading > h2 {
+    visibility: hidden;
+}
+
+#projects.expanded .project-heading {
+    margin-bottom: 0;
+    height: 45px;
+}
+
+
+/* =========================
+   09. GRAPHIC WORKS
+========================= */
+
+#graphic {
+    background: black;
+    padding: 80px 0 100px;
+    overflow: hidden;
+}
+
+#graphic .section-title {
+    margin-bottom: 65px;
+}
+
+.graphic-slider {
+    width: 100%;
+    overflow: hidden;
+}
+
+.graphic-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.graphic-set {
+    display: flex;
+    gap: 24px;
+    padding-right: 24px;
+    flex-shrink: 0;
+}
+
+.graphic-card {
+    width: clamp(280px, 27vw, 450px);
+    flex-shrink: 0;
+
+    background: #e4e4e4;
+    border-radius: 8px;
+    padding: 20px;
+
+    text-align: left;
+}
+
+.graphic-image {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: white;
+}
+
+.graphic-card img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.graphic-card:hover img {
+    transform: scale(1.06);
+}
+
+.graphic-card h3 {
+    margin-top: 15px;
+    color: var(--red);
+    font-size: 22px;
+}
+
+.graphic-card p {
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+
+/* =========================
+   10. MODAL
+========================= */
+
+#graphic-modal {
+    position: fixed;
+    inset: 0;
+
+    width: min(90vw, 850px);
+    max-height: 92svh;
+
+    margin: auto;
+    border: none;
+    border-radius: 10px;
+
+    background: #f5f5f5;
+    overflow: auto;
+}
+
+#graphic-modal::backdrop {
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    padding: 55px 30px 30px;
+}
+
+#modal-image {
+    width: 100%;
+    max-height: 72svh;
+    object-fit: contain;
+}
+
+#modal-title {
+    text-align: center;
+    font-size: 25px;
+    margin-top: 18px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 8px;
+    right: 20px;
+
+    font-family: Arial, sans-serif;
+    font-size: 40px;
+    line-height: 1;
+
+    z-index: 5;
+    transition: transform 0.3s;
+}
+
+.modal-close:hover {
+    transform: rotate(90deg);
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+
+/* =========================
+   11. FOOTER
+========================= */
+
+#footer {
+    background: var(--ivory);
+    color: var(--red);
+    padding: 65px 5% 45px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 120px;
+}
+
+.footer-menu {
+    display: flex;
+    gap: 40px;
+    font-size: 24px;
+}
+
+.footer-contact {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 18px;
+}
+
+.footer-menu a:hover,
+.footer-contact a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.footer-bottom p {
+    font-size: 14px;
+}
+
+.footer-bottom h2 {
+    font-family: var(--eng);
+    font-size: clamp(75px, 11vw, 220px);
+    line-height: 1;
+    font-weight: 500;
+}
+
+
+/* =========================
+   12. ENDING
+========================= */
+
+#ending {
+    width: 100%;
+    height: 100svh;
+    background: black;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.ending-envelope {
+    position: relative;
+    width: min(65vw, 1100px);
+    aspect-ratio: 1.74;
+}
+
+.ending-sticker {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 34%;
+    aspect-ratio: 1.8;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    background: var(--red);
+    border-radius: 50%;
+
+    isolation: isolate;
+}
+
+.ending-sticker::before,
+.ending-sticker::after {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 100%;
+    background: var(--red);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.ending-sticker::before {
+    left: -5%;
+}
+
+.ending-sticker::after {
+    right: -5%;
+}
+
+.ending-sticker h2 {
+    font-family: var(--eng);
+    font-size: clamp(20px, 3.5vw, 65px);
+    font-weight: 500;
+}
+
+.ending-sticker p {
+    font-size: clamp(10px, 1.3vw, 24px);
+    margin-top: 5px;
+}
+
+
+/* =========================
+   13. TABLET
+========================= */
+
+@media (max-width: 1100px) {
+
+    .profile-inner {
+        grid-template-columns: 32% 68%;
+    }
+
+    .profile-left {
+        padding: 45px 10%;
+    }
+
+    .profile-right {
+        grid-template-columns: 1fr 1.4fr;
+    }
+
+    .info-box {
+        flex-direction: column;
+        gap: 15px;
+        padding: 25px 20px;
+    }
+
+    .project-expanded {
+        width: 85%;
+    }
+
+    .project-expanded .project-info {
+        flex-direction: column;
+    }
+
+    .sub-grid .project-links {
+        flex-direction: row;
+    }
+}
+
+
+/* =========================
+   14. MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    #header {
+        height: 65px;
+    }
+
+    #header nav {
+        gap: 20px;
+        font-size: 15px;
+    }
+
+    .logo {
+        font-size: 14px;
+        padding: 6px 14px;
+    }
+
+    .intro-envelope,
+    .ending-envelope {
+        width: 90vw;
+    }
+
+    .intro-name {
+        font-size: 10px;
+    }
+
+    .section-title {
+        font-size: 52px;
+    }
+
+    .profile-inner {
+        display: block;
+    }
+
+    .profile-left {
+        padding: 50px 8%;
+        border-right: none;
+        border-bottom: 1px solid #aaa;
+    }
+
+    .profile-left img {
+        max-width: 300px;
+    }
+
+    .profile-right {
+        grid-template-columns: 1fr;
+    }
+
+    .info-box {
+        border-right: none;
+        padding: 25px 8%;
+    }
+
+    .info-box:nth-last-child(2) {
+        border-bottom: 1px solid #aaa;
+    }
+
+    .dot-pattern {
+        height: 45px;
+        background-size: 48px 48px;
+        background-position: 0 0, 24px 24px;
+
+        background-image:
+            radial-gradient(
+                circle,
+                #c0d6d9 10px,
+                transparent 11px
+            ),
+            radial-gradient(
+                circle,
+                #c0d6d9 10px,
+                transparent 11px
+            );
+    }
+
+    #projects {
+        padding: 85px 0;
+    }
+
+    .project-heading {
+        width: 90%;
+        margin-bottom: 20px;
+    }
+
+    .view-buttons {
+        bottom: -36px;
+    }
+
+    #projects.expanded .view-buttons {
+        bottom: 8px;
+    }
+
+    .view-btn {
+        width: 22px;
+        height: 22px;
+    }
+
+    .project-track {
+        gap: 24px;
+        padding: 0 10vw;
+    }
+
+    .project-track .project-card {
+        width: 75vw;
+    }
+
+    .project-expanded {
+        width: 90%;
+    }
+
+    .project-group {
+        margin-bottom: 100px;
+    }
+
+    .project-group .section-title {
+        font-size: 45px;
+        margin-bottom: 35px;
+    }
+
+    .sub-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .graphic-card {
+        width: 70vw;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 45px;
+        margin-bottom: 80px;
+    }
+
+    .footer-menu {
+        gap: 25px;
+        font-size: 19px;
+    }
+
+    .footer-contact {
+        width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column-reverse;
+        gap: 35px;
+        align-items: flex-start;
+    }
+
+    .footer-bottom h2 {
+        font-size: 16vw;
+    }
+
+}
+
+
+/* 모션 최소화 설정 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .scroll-text {
+        animation: none;
+    }
+
+    .graphic-slider,
+    .project-slider {
+        overflow-x: auto;
+    }
+
+    .project-track .project-image img {
+        filter: none;
+    }
+
+}
+
+/* =========================
+   폰트 설정
+========================= */
+
+:root {
+    --title-font: "Antonio", sans-serif;
+    --body-font: "Pretendard", sans-serif;
+}
+
+/* 기본 폰트 */
+
+body {
+    font-family: var(--body-font);
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/* 일반 텍스트 */
+
+#header,
+.logo,
+#header nav,
+.intro-name,
+.scroll-text,
+.profile-left p,
+.profile-buttons a,
+.info-box h3,
+.info-box p,
+.skill-name,
+.project-info,
+.project-info h3,
+.project-info p,
+.project-links a,
+.graphic-card,
+.graphic-card h3,
+.graphic-card p,
+#modal-title,
+.footer-menu,
+.footer-contact,
+.footer-bottom p {
+    font-family: var(--body-font);
+}
+
+/* 메인 타이틀에만 Antonio 적용 */
+
+.intro-title h1,
+.intro-title p,
+.profile-left h2,
+.section-title,
+.footer-bottom h2,
+.ending-sticker h2,
+.ending-sticker p {
+    font-family: var(--title-font);
+    font-weight: 500;
+}
+
+/* =========================
+   PROJECTS 화면 비율 수정
+========================= */
+
+@media (min-width: 769px) {
+
+    #projects:not(.expanded) {
+        height: 100svh;
+        min-height: 100svh;
+
+        padding: 11svh 0 6svh;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        overflow: hidden;
+    }
+
+
+    /* 프로젝트 타이틀 */
+
+    #projects:not(.expanded) .project-heading {
+        width: 80%;
+        max-width: 1400px;
+
+        margin: 0 auto 3svh;
+
+        flex-shrink: 0;
+    }
+
+
+    #projects:not(.expanded) .section-title {
+        font-size: clamp(65px, 10svh, 110px);
+        line-height: 1.1;
+        letter-spacing: -2px;
+    }
+
+
+    /* 가로 슬라이드 영역 */
+
+    #projects:not(.expanded) .project-slider {
+        width: 100%;
+
+        padding: 4svh 0;
+
+        overflow: hidden;
+
+        flex-shrink: 0;
+    }
+
+
+    /* 프로젝트 간격 */
+
+    .project-track {
+        gap: 2vw;
+        padding: 0 12vw;
+    }
+
+
+    /* 프로젝트 카드 크기 */
+
+    .project-track .project-card {
+        width: min(23vw, 40svh);
+
+        padding: 12px;
+
+        border-radius: 7px;
+
+        flex-shrink: 0;
+    }
+
+
+    /* 프로젝트 이미지 */
+
+    .project-track .project-image {
+        aspect-ratio: 1 / 1.08;
+    }
+
+
+    /* 프로젝트 정보 */
+
+    .project-track .project-info {
+        padding: 14px 5px 5px;
+    }
+
+
+    .project-track .project-info h3 {
+        font-family: "Pretendard", sans-serif;
+
+        font-size: clamp(20px, 2.8svh, 30px);
+        font-weight: 700;
+
+        margin-bottom: 5px;
+
+        letter-spacing: -0.5px;
+    }
+
+
+    .project-track .project-info p {
+        font-family: "Pretendard", sans-serif;
+
+        font-size: clamp(13px, 1.5svh, 16px);
+        font-weight: 400;
+
+        line-height: 1.5;
+
+        color: #555;
+    }
+
+
+    /* PDF, Website 버튼 */
+
+    .project-track .project-links {
+        margin-top: 12px;
+        gap: 8px;
+    }
+
+
+    .project-track .project-links a {
+        font-family: "Pretendard", sans-serif;
+
+        font-size: 13px;
+        font-weight: 500;
+
+        padding: 4px 16px;
+    }
+
+}
+
+/* =========================
+   스크롤 오류 수정
+========================= */
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    overflow-x: clip;
+}
+
+/* 이미지 기본 드래그 방지 */
+
+img {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+
+/* 프로젝트 영역 */
+
+#projects {
+    position: relative;
+    background: var(--ivory);
+}
+
+
+/* 그래픽 영역 */
+
+#graphic {
+    position: relative;
+    background: #000;
+}
+
+
+/* 푸터 */
+
+#footer {
+    position: relative;
+    background: var(--ivory);
+}
+
+
+/* =========================
+   ENDING 수정
+========================= */
+
+#ending {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 220svh;
+
+    background: #000;
+
+    overflow: visible;
+}
+
+.ending-sticky {
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: #000;
+}
+
+.ending-envelope {
+    position: relative;
+
+    width: min(65vw, 1100px);
+    aspect-ratio: 1.74;
+}
+
+.ending-envelope img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* 모바일 */
+
+@media (max-width: 768px) {
+
+    .ending-envelope {
+        width: 90vw;
+    }
+
+}
+
+
+/* 모션 최소화 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #ending {
+        height: 100svh;
+    }
+
+}
+
+/* =========================
+   프로젝트 오른쪽부터 등장
+========================= */
+
+.project-track {
+    display: flex;
+    align-items: center;
+
+    width: max-content;
+
+    padding-left: 0;
+    padding-right: 0;
+
+    will-change: transform;
+}
+
+.project-track .project-card {
+    flex-shrink: 0;
+    transform-origin: center;
+    will-change: transform;
+}
+
+/* 처음에는 흑백 */
+
+.project-track .project-image img {
+    filter: grayscale(100%);
+    transition: transform 0.5s ease;
+}
+
+/* 펼침형은 항상 컬러 */
+
+.project-expanded .project-image img {
+    filter: grayscale(0%);
+}
+
+/* 모션 최소화 사용자 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-track .project-image img {
+        filter: none;
+    }
+
+    .project-track {
+        padding-inline: 5vw;
+    }
+
+}
